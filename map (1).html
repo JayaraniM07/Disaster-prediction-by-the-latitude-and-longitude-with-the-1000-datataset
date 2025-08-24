@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<link rel='stylesheet' href='https://unpkg.com/leaflet/dist/leaflet.css' />
+<script src='https://unpkg.com/leaflet/dist/leaflet.js'></script>
+</head>
+<body>
+<div id='map' style='height: 600px;'></div>
+<script>
+var map = L.map('map').setView([3.44646,6.7848], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+L.circle([3.44646,6.7848], {color: 'orange', fillColor: 'orange', fillOpacity: 0.5, radius: 50000}).addTo(map)
+.bindPopup('Risk Level: Medium');
+</script>
+</body>
+</html>
